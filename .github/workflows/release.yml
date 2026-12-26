@@ -1,0 +1,22 @@
+name: Release
+# Run by hand: Actions > Release > Run workflow. It makes a release that people can download.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version number
+        default: 1.0.0
+        required: true
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cp index.html hello-russian.html
+          gh release create "v$VERSION" hello-russian.html --title "Hello Russian $VERSION" --notes "Download hello-russian.html and double-click it. Nothing to install."
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
